@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education</title>
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #add8e6;
+        padding-top: 270px; /* Space for fixed banner + navbar */
+    }
+
+    /* ===== FIXED BANNER ===== */
+    .image-banner-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 200px;
+        background: #add8e6;
+        z-index: 9998;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .image-banner-container img {
+        height: 100%;
+        width: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* ===== FIXED NAVBAR ===== */
+    header {
+        position: fixed;
+        top: 200px;
+        width: 100%;
+        background: #fff;
+        text-align: center;
+        padding: 15px 0;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        z-index: 9999;
+    }
+    .logo {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    nav {
+        position: relative;
+    }
+
+    nav a {
+        text-decoration: none;
+        margin: 0 15px;
+        color: #333;
+        font-size: 15px;
+        padding: 5px 0;
+        display: inline-block;
+        position: relative;
+    }
+    nav a:hover,
+    nav a.active {
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    /* Navbar Dropdown */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #fff;
+        min-width: 180px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        border-radius: 6px;
+        z-index: 10000;
+    }
+
+    .dropdown-content a {
+        display: block;
+        padding: 10px 15px;
+        text-decoration: none;
+        color: #333;
+    }
+
+    .dropdown-content a:hover {
+        background-color: #f0f8ff;
+        color: #007bff;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    /* Make main dropdown link clickable */
+    .dropdown > a.main-link {
+        cursor: pointer;
+    }
+
+    /* ===== EDUCATION CONTENT ===== */
+    .education-wrapper {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .education-wrapper h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    /* In-page filter dropdown */
+    .filter-dropdown {
+        margin: 10px 0 20px 0;
+        text-align: center;
+    }
+    .filter-dropdown select {
+        padding: 8px 12px;
+        font-size: 14px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    #education-cards {
+        display: flex;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .education-card {
+        background-color: #fff;
+        padding: 25px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        border-left: 5px solid #007bff;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-image-placeholder {
+        height: 120px;
+        background-color: #f0f8ff;
+        border: 1px dashed #ccc;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card-image-placeholder img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: cover;
+    }
+
+    .card-header {
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #007bff;
+        margin-bottom: 5px;
+    }
+
+    .card-period {
+        font-size: 0.9em;
+        color: #6c757d;
+        margin-bottom: 15px;
+    }
+
+    .card-details {
+        padding-top: 15px;
+        border-top: 1px dashed #e0e0e0;
+    }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+    #backToTop {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #007bff;
+        color: white;
+        padding: 12px 15px;
+        font-size: 18px;
+        border-radius: 50%;
+        border: none;
+        display: none;
+        cursor: pointer;
+        z-index: 9999;
+    }
+    #backToTop:hover { background: #0056b3; }
+
+    /* ===== FOOTER ===== */
+    footer {
+        background-color: #ffffff;
+        border-top: 1px solid #ccc;
+        text-align: center;
+        font-size: 0.9em;
+        color: #555;
+        margin-top: auto;
+        padding: 20px 15px;
+    }
+    .footer-info {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #eee;
+    }
+    .footer-info p {
+        margin: 5px 0;
+    }
+    .last-updated {
+        font-style: italic;
+        color: #777;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- FIXED BANNER -->
+<div class="image-banner-container">
+    <img src="resume header.jpg" alt="Header Image">
+</div>
+
+<!-- FIXED NAVBAR -->
+<header>
+    <div class="logo">ZAIYANI ZARLI</div>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+
+        <!-- Education Dropdown -->
+        <div class="dropdown">
+            <a href="education.html" class="main-link active">Education</a>
+            <div class="dropdown-content">
+                <a href="secondary.html">Secondary School</a>
+                <a href="matriculation.html">Matriculation</a>
+                <a href="university.html">University</a>
+            </div>
+        </div>
+
+        <!-- Skills Dropdown -->
+        <div class="dropdown">
+            <a href="skills.html" class="main-link">Skills</a>
+            <div class="dropdown-content">
+                <a href="myskills.html">Canva</a>
+            </div>
+        </div>
+
+        <!-- Achievement Dropdown -->
+        <div class="dropdown">
+            <a href="achievement.html" class="main-link">Achievement</a>
+            <div class="dropdown-content">
+                <a href="librarycertificate.html">Library Programme Certificates</a>
+            </div>
+        </div>
+
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="education-wrapper">
+
+    <h2>📚 My Educational Journey</h2>
+
+    <!-- In-page filter dropdown -->
+    <div class="filter-dropdown">
+        <label for="filterSelect">Filter by Level:</label>
+        <select id="filterSelect">
+            <option value="all">All</option>
+            <option value="secondary">Secondary School</option>
+            <option value="matriculation">Matriculation</option>
+            <option value="university">University</option>
+        </select>
+    </div>
+
+    <div id="education-cards">
+
+        <!-- CARD 1 - University -->
+        <div class="education-card" data-level="university" id="university">
+            <div class="card-image-placeholder">
+              <a><a href="https://kedah.uitm.edu.my/" target="_blank">
+                    <img src="img/education3.jpg" alt="UiTM Kedah Logo">
+               
+            </div>
+            <div class="card-header">Bachelor of Information Science (Hons) Library Management</div></a>
+            <p class="card-period">2023 - 2026 | UiTM Kedah</p>
+            <div class="card-details">Current Status: Semester 5 student</div>
+        </div>
+
+        <!-- CARD 2 - Matriculation -->
+        <div class="education-card" data-level="matriculation" id="matriculation">
+            <div class="card-image-placeholder">
+             <a><a href="http://www.kmk.matrik.edu.my/" target="_blank">
+                    <img src="img/education2.jpg" alt="Kedah Matriculation Logo">
+               
+            </div>
+            <div class="card-header">Kedah Matriculation College</div></a>
+            <p class="card-period">2022 - 2023 | Accounting Module</p>
+            <div class="card-details">CGPA: 3.13</div>
+        </div>
+
+        <!-- CARD 3 - Secondary School -->
+        <div class="education-card" data-level="secondary" id="secondary">
+            <div class="card-image-placeholder">
+             <a><a href="https://www.facebook.com/smkabss/?locale=ms_MY" target="_blank">
+                    <img src="img/education1.jpg" alt="SMKA Baling Logo">
+               
+            </div>
+            <div class="card-header">Sekolah Menengah Kebangsaan Agama Baling</div></a>
+            <p class="card-period">2017 - 2021 | Aliran Perakaunan (Accounting Stream)</p>
+            <div class="card-details">
+                SPM (2021): 4A 2B 3C 1D <br>
+                PT3 (2019): 6A 3B 1C
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTop">↑</button>
+
+<script>
+    // Back to top button
+    const backBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+        backBtn.style.display = window.scrollY > 300 ? "block" : "none";
+    });
+    backBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // In-page filter dropdown
+    const filterSelect = document.getElementById('filterSelect');
+    const cards = document.querySelectorAll('.education-card');
+
+    filterSelect.addEventListener('change', function() {
+        const value = this.value;
+        cards.forEach(card => {
+            if(value === 'all' || card.dataset.level === value){
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-info">
+        <p>🌐 Recommended: Latest Chrome, Firefox, or Edge | 🖥️ Resolution: 1280x720 or higher</p>
+        <p class="last-updated">📅 Last Updated: 06 December 2025</p>
+    </div>
+    <p>&copy; 2025 Zaiyani Zarli. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

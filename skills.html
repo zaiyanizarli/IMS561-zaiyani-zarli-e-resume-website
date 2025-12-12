@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #add8e6;
+            padding-top: 270px; /* Space for fixed banner + navbar */
+        }
+
+        /* ===== FIXED BANNER ===== */
+        .image-banner-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 200px;
+            background: #add8e6;
+            z-index: 9998;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-banner-container img {
+            height: 100%;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* ===== FIXED NAVBAR ===== */
+        header {
+            position: fixed;
+            top: 200px;
+            width: 100%;
+            background: #fff;
+            text-align: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin: 0 15px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* ===== DROPDOWN ===== */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #fff;
+            min-width: 180px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            z-index: 10000;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f0f8ff;
+            color: #007bff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Make main dropdown link clickable */
+        .dropdown > a.main-link {
+            cursor: pointer;
+        }
+
+        /* ===== SKILLS CONTENT ===== */
+        .skills-container { 
+            max-width: 700px;
+            margin: 40px auto 20px auto; 
+            padding: 20px;
+        }
+        .skills-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .skill-card {
+            background-color: #fff;
+            padding: 25px;
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            border-left: 5px solid #007bff;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill-category-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .skill-level {
+            font-weight: bold;
+            color: #28a745; 
+            background-color: #e6ffe6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .tools-list {
+            margin: 10px 0 0 0;
+            padding-left: 20px; 
+            list-style: disc; 
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .audio-container {
+            max-width: 700px; 
+            margin: 20px auto 40px auto; 
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .audio-container p {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .audio-container audio {
+            width: 80%; 
+            min-width: 250px;
+            max-width: 450px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ===== BACK TO TOP BUTTON ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #007bff;
+            color: white;
+            padding: 12px 15px;
+            font-size: 18px;
+            border-radius: 50%;
+            border: none;
+            display: none;
+            cursor: pointer;
+            z-index: 9999;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: auto;
+            padding: 20px 15px;
+        }
+        .footer-info {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        .footer-info p {
+            margin: 5px 0;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED BANNER -->
+    <div class="image-banner-container">
+        <img src="resume header.jpg" alt="Header Image">
+    </div>
+
+    <!-- FIXED NAVBAR -->
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+            <!-- Home -->
+            <a href="home.html">Home</a>
+
+            <!-- About -->
+            <a href="about.html">About</a>
+
+            <!-- Education Dropdown -->
+            <div class="dropdown">
+                <a href="education.html" class="main-link">Education</a>
+                <div class="dropdown-content">
+                    <a href="secondary.html">Secondary School</a>
+                    <a href="matriculation.html">Matriculation</a>
+                    <a href="university.html">University</a>
+                </div>
+            </div>
+
+            <!-- Skills Dropdown -->
+            <div class="dropdown">
+                <a href="skills.html" class="main-link active">Skills</a>
+                <div class="dropdown-content">
+                    <a href="myskills.html">Canva</a>
+                </div>
+            </div>
+
+            <!-- Achievement Dropdown -->
+            <div class="dropdown">
+                <a href="achievement.html" class="main-link">Achievement</a>
+                <div class="dropdown-content">
+                    <a href="librarycertificate.html">Library Programme Certificates</a>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="skills-container">
+        <h2>🛠️ Technical and Soft Skills</h2>
+        
+        <div class="skill-card">
+            <div class="skill-header">
+                <span class="skill-category-title">Programming & Markup</span>
+                <span class="skill-level">Basic</span>
+            </div>
+            <ul class="tools-list">
+                <li>HTML, CSS (Structuring and styling web content)</li>
+                <li>Basic JavaScript (Adding interactivity)</li>
+                <li>Bootstrap Framework (Responsive design and rapid development)</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-header">
+                <span class="skill-category-title">Library Management Systems</span>
+                <span class="skill-level">Learning/Basic</span>
+            </div>
+            <ul class="tools-list">
+                <li>KOHA (Basic circulation and cataloging operations)</li>
+                <li>MARC21 (Cataloging standard structure)</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-header">
+                <span class="skill-category-title">Productivity & Design</span>
+                <span class="skill-level">Intermediate</span>
+            </div>
+            <ul class="tools-list">
+                <li>Microsoft Office Suite (Word, Excel, PowerPoint)</li>
+                <li>Canva (Graphic Design for presentations and media)</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-header">
+                <span class="skill-category-title">Soft Skills</span>
+                <span class="skill-level">Excellent</span>
+            </div>
+            <ul class="tools-list">
+                <li>Time Management & Organization</li>
+                <li>Teamwork & Collaboration</li>
+                <li>Problem-Solving & Critical Thinking</li>
+                <li>Communication (Fluent in Bahasa Melayu and English)</li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <div class="audio-container">
+        <p>🔊 This is me speaking in English!</p>
+        <audio controls>
+            <source src="audio/audio.mp3" type="audio/mp3"> 
+        </audio>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="backToTop">↑</button>
+
+    <script>
+        // Show/hide back-to-top button
+        window.addEventListener("scroll", () => {
+            document.getElementById("backToTop").style.display =
+                window.scrollY > 300 ? "block" : "none";
+        });
+
+        // Smooth scroll to top
+        document.getElementById("backToTop").onclick = () =>
+            window.scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-info">
+            <p>🌐 Recommended: Latest Chrome, Firefox, or Edge | 🖥️ Resolution: 1280x720 or higher</p>
+            <p class="last-updated">📅 Last Updated: 06 December 2025</p>
+        </div>
+        <p>&copy; 2025 Zaiyani Zarli. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

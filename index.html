@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Resume - Zaiyani Zarli</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #add8e6;
+            padding-top: 270px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- FIXED BANNER --- */
+        .image-banner-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            max-width: none;
+            height: 200px;
+            background: #add8e6;
+            z-index: 9998;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-banner-container img {
+            height: 100%;
+            width: auto;
+            max-width: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* NAVIGATION */
+        header {
+            position: fixed;
+            top: 200px;
+            width: 100%;
+            background: #fff;
+            text-align: center;
+            padding: 15px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin: 0 15px;
+            color: #333;
+            font-size: 15px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 150px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 10000;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 10px 14px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background: #f0f0f0;
+        }
+
+        /* CARDS */
+        .card {
+            border-radius: 10px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* CLOCK */
+        .digital_clock {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 50px;
+        }
+
+        .digital_clock .colon {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin: 0 3px;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        .digital_clock .hour,
+        .digital_clock .minute,
+        .digital_clock .second,
+        .digital_clock .period {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 0 5px;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        .digital_clock .day_name,
+        .digital_clock .month,
+        .digital_clock .day_no {
+            font-size: 1.2em;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0 3px;
+        }
+
+        /* BACK TO TOP */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #007bff;
+            color: white;
+            padding: 12px 15px;
+            font-size: 18px;
+            border-radius: 50%;
+            border: none;
+            display: none;
+            cursor: pointer;
+            z-index: 9999;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #ccc;
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: auto;
+            padding: 20px 15px;
+        }
+
+        .footer-info {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .last-updated {
+            font-style: italic;
+            color: #777;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- FIXED BANNER -->
+    <div class="image-banner-container">
+        <img src="resume header.jpg" alt="Zaiyani Zarli E-Resume Header">
+    </div>
+
+    <!-- FIXED NAVIGATION -->
+    <header>
+        <div class="logo">ZAIYANI ZARLI</div>
+        <nav>
+
+            <a href="home.html" class="active">Home</a>
+            <a href="about.html">About</a>
+
+            <!-- EDUCATION DROPDOWN -->
+            <div class="dropdown">
+                <a href="education.html">Education</a>
+                <div class="dropdown-content">
+                    <a href="secondary.html">Secondary school</a>
+                    <a href="matriculation.html">Matriculation</a>
+                    <a href="university.html">University</a>
+                </div>
+            </div>
+
+            <!-- SKILLS DROPDOWN -->
+            <div class="dropdown">
+                <a href="skills.html">Skills</a>
+                <div class="dropdown-content">
+                    <a href="myskills.html">Canva</a>
+                </div>
+            </div>
+
+            <!-- ACHIEVEMENT DROPDOWN -->
+            <div class="dropdown">
+                <a href="achievement.html">Achievement</a>
+                <div class="dropdown-content">
+                    <a href="librarycertificate.html">Library Programme Certificates</a>
+                </div>
+            </div>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="container" style="padding: 20px;">
+
+        <div class="card">
+            <h3>Welcome to my e-resume!</h3>
+            <p>I’m Zaiyani Zarli, a final year student at UiTM Merbok.</p>
+        </div>
+
+        <div class="card">
+            <h3>About Me</h3>
+            <p>Bachelor of Information Science (Hons) Library Management</p>
+        </div>
+
+        <div class="card">
+            <h3>Education</h3>
+            <p>My education journey</p>
+        </div>
+
+        <div class="card">
+            <h3>Skills</h3>
+            <p>List of my skills</p>
+        </div>
+
+        <div class="card">
+            <h3>Contacts</h3>
+            <p>Contact me for more details</p>
+        </div>
+
+    </div>
+
+    <!-- CLOCK -->
+    <div class="digital_clock">
+        <span class="hour">00</span><span class="colon">:</span>
+        <span class="minute">00</span><span class="colon">:</span>
+        <span class="second">00</span>
+        <span class="period">AM</span>
+        <br>
+        <span class="day_name">Monday</span>,
+        <span class="month">January</span>
+        <span class="day_no">01</span>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop">↑</button>
+
+    <script>
+        // CLOCK FUNCTION
+        function clock() {
+            const d = new Date();
+            let h = d.getHours();
+            let m = d.getMinutes();
+            let s = d.getSeconds();
+            const period = h >= 12 ? "PM" : "AM";
+
+            if (h > 12) h -= 12;
+            if (h === 0) h = 12;
+
+            document.querySelector(".hour").textContent = String(h).padStart(2, "0");
+            document.querySelector(".minute").textContent = String(m).padStart(2, "0");
+            document.querySelector(".second").textContent = String(s).padStart(2, "0");
+            document.querySelector(".period").textContent = period;
+
+            document.querySelector(".day_name").textContent = d.toLocaleString("default", { weekday: "long" });
+            document.querySelector(".month").textContent = d.toLocaleString("default", { month: "long" });
+            document.querySelector(".day_no").textContent = d.getDate();
+
+            setTimeout(clock, 1000);
+        }
+        clock();
+
+        // BACK TO TOP
+        window.addEventListener("scroll", () => {
+            document.getElementById("backToTop").style.display =
+                window.scrollY > 300 ? "block" : "none";
+        });
+
+        document.getElementById("backToTop").onclick = () =>
+            window.scrollTo({ top: 0, behavior: "smooth" });
+    </script>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-info">
+            <p>🌐 Recommended: Latest Chrome, Firefox, or Edge | 🖥️ Resolution: 1280x720 or higher</p>
+            <p class="last-updated">📅 Last Updated: 06 December 2025</p>
+        </div>
+        <p>&copy; 2025 Zaiyani Zarli. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
